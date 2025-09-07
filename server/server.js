@@ -40,7 +40,7 @@ app.use((req, res, next) => {
 });
 
 const userRouter = require("./app/router/authroleRouter");
-app.use('/auth', userRouter)
+app.use('/',userRouter)
 
 
 // EJS ROUTER

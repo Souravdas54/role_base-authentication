@@ -56,7 +56,7 @@ class AlluserData {
     }
 
     async signin(req, res) {
-        console.log("LOGIN", req.body);
+        // console.log("LOGIN", req.body);
 
         try {
             const { email, password, } = req.body;
@@ -73,14 +73,14 @@ class AlluserData {
 
             }
             if (!user) {
-                return res.status('error', "Please enter a valid email address")
+                return res.status(400), ('error', "Please enter a valid email address")
 
             }
 
 
             const matchPass = await bcrypt.compare(password, user.password);
             if (!matchPass) {
-                req.flash('error', "Please enter a valid email address");
+                req.flash('error', "Invalid password    ");
             }
 
             const token = jwt.sign(
@@ -99,33 +99,33 @@ class AlluserData {
             );
 
 
-            res.cookie('token', token, {
-                httpOnly: true,
-                // secure: false, // production hole true
-                maxAge: 30 * 60 * 1000 // 30 min
-            })
+            // res.cookie('userToken', token, {
+            //     httpOnly: true,
+            //     // secure: false, // production hole true
+            //     maxAge: 30 * 60 * 1000 // 30 min
+            // })
 
             if (user.role === 'Admin') {
-                return res.redirect('/auth/dashboard/user');
+                res.cookie('adminToken', token, {
+                    httpOnly: true,
+                    // secure: false, // production hole true
+                    maxAge: 30 * 60 * 1000 // 30 min
+                })
+                return res.redirect('/auth/dashboard/admin');
 
             } else {
-                return res.redirect('/auth/userdashboard/user');
+                res.cookie('userToken', token, {
+                    httpOnly: true,
+                    // secure: false, // production hole true
+                    maxAge: 30 * 60 * 1000 // 30 min
+                })
+                return res.redirect('/auth/dashboard/user');
             }
 
 
-
-            // return res.status(200).json({
-            //     message: "Login successful",
-            //     token: token,
-            //     user: {
-            //         name: user.name,
-            //         email: user.email,
-            //     },
-            // });
-
         } catch (error) {
             console.error("Signin Error:", error);
-            req.flash("error","Internal server error",);
+            req.flash("error", "Internal server error",);
         }
     }
 }

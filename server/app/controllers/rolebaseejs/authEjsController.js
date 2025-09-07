@@ -51,7 +51,7 @@ class AuthEjsController {
 
     async userdashboard(req, res) {
         console.log(req);
-        
+
         try {
             res.render("userdashboard", {
                 title: "User Dashboard",
@@ -62,9 +62,34 @@ class AuthEjsController {
 
         }
     }
-    async logout(req, res) {
+
+    // async logout(req, res) {
+    //     try {
+    //         if (req.cookies.adminToken) {
+    //             res.clearCokie("adminToken");
+    //         }
+
+    //         if (req.cookies.userToken) {
+    //             res.clearCookie("userToken");
+    //         }
+    //         return res.redirect("/auth/signin/user");
+    //     } catch (error) {
+    //         console.log(error);
+    //     }
+    // }
+    async adminlogout(req, res) {
         try {
-            res.clearCookie("token");
+            res.clearCookie("adminToken");
+    return res.redirect("/auth/signin/user");
+        } catch (error) {
+            console.log(error);
+
+        }
+
+    }
+    async userlogout(req, res) {
+        try {
+    res.clearCookie("userToken");
             return res.redirect("/auth/signin/user");
         } catch (error) {
             console.log(error);
